@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Museum Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="colors.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="device" id="device">
+
+  <!-- Header: Back · title · Home · Museum Info · Light/Dark -->
+  <header class="top">
+    <button class="icon" id="backBtn" aria-label="Back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <div class="title" id="title" role="heading" aria-level="1">Museum Guide</div>
+    <button class="icon" id="homeBtn" aria-label="Home: choose a museum">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+    </button>
+    <button class="icon" id="museumInfoBtn" aria-label="Museum hours and visitor info" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </button>
+    <button class="icon" id="themeBtn" aria-label="Switch to dark mode"></button>
+  </header>
+
+  <!-- The four screens -->
+  <main class="screens">
+    <section class="screen" id="home" aria-label="Home: choose a museum">
+      <div class="hero-text">
+        <h2 class="h1">Welcome</h2>
+        <p class="muted">Choose a museum to start your visit.</p>
+      </div>
+      <form class="field" id="museumSearch" role="search" onsubmit="return false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        <label for="q" class="sr">Search museums</label>
+        <input id="q" type="search" placeholder="Search museums by name or topic..." autocomplete="off">
+        <button type="button" class="clear-x" id="clearMuseumQ" aria-label="Clear search" hidden>×</button>
+      </form>
+      <div class="filter-pills" id="homeFilterPills" role="group" aria-label="Filter museums by status"></div>
+      <div id="museumResults"></div>
+    </section>
+    <section class="screen" id="rooms" aria-label="Rooms" hidden></section>
+    <section class="screen" id="list" aria-label="List" hidden></section>
+    <section class="screen" id="info" aria-label="Exhibit" hidden></section>
+  </main>
+
+  <!-- Bottom bar: tabs + the page guide bot -->
+  <nav class="tabs" id="tabs" aria-label="Main">
+    <button data-go="rooms" class="tab">Rooms</button>
+    <button data-go="list" class="tab">List</button>
+    <button data-go="info" class="tab">Exhibit</button>
+    <button class="bot" id="botBtn" aria-label="Page guide: explain this page">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="9" width="20" height="16" rx="6" class="bot-head"/><circle cx="12.5" cy="17" r="2.2" class="bot-eye"/><circle cx="19.5" cy="17" r="2.2" class="bot-eye"/><path d="M13 21.5h6" class="bot-mouth"/><path d="M16 9V5.5" class="bot-mouth"/><circle cx="16" cy="4.5" r="1.8" class="bot-eye"/></svg>
+    </button>
+  </nav>
+
+  <!-- Custom tour: choose by era and region (triggered from Rooms tour selector) -->
+  <div class="overlay" id="customSheet" role="dialog" aria-modal="true" aria-labelledby="csTitle" hidden>
+    <div class="bsheet">
+      <h2 class="serif" id="csTitle" style="font-size:24px">Custom tour</h2>
+      <p class="muted small">Pick the eras and regions of the finds you want to see.</p>
+      <h3 class="label">Era</h3>
+      <div class="chips" id="eraChips" role="group" aria-label="Era"></div>
+      <h3 class="label">Region of the find</h3>
+      <div class="chips" id="regionChips" role="group" aria-label="Region"></div>
+      <p class="count" id="csCount" role="status" aria-live="polite"></p>
+      <div class="row2">
+        <button class="btn btn-ghost" id="csClear">Clear</button>
+        <button class="btn btn-primary" id="csDone" style="flex:1">Show my tour</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Museum visitor info modal -->
+  <div class="overlay" id="museumInfoSheet" role="dialog" aria-modal="true" aria-labelledby="miTitle" hidden>
+    <div class="bsheet">
+      <h2 class="serif" id="miTitle" style="font-size:24px">Museum of Ancient Sculpture</h2>
+      <p class="muted small" id="miHours">Open today 08:00–20:00</p>
+      <p class="desc" style="font-size:14.5px">6 rooms on two floors around a central courtyard atrium: Greek sculpture (Archaic, Classical, Hellenistic) on the ground floor, and Roman portraiture on the top floor.</p>
+      <dl class="facts" style="margin-top:4px">
+        <dt>Accessibility</dt><dd>Step-free lift access to the top floor and seating in every gallery.</dd>
+        <dt>Facilities</dt><dd>Cloakroom in the Entrance hall · Café on the Top floor landing.</dd>
+        <dt>Audio &amp; 3D</dt><dd>Interactive 3D models available for all 17 exhibits.</dd> <!-- fixed a typo here, changed to "17 exhibits" from "19 exhibits"  --> 
+      </dl>
+      <button class="btn btn-primary block" id="miClose">Close</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Page guide (the bot explains the current page only) -->
+  <div class="tutorial" id="tutorial" role="dialog" aria-modal="true" aria-labelledby="tutTitle" hidden>
+    <div class="ring" id="tutRing"></div>
+    <div class="card" id="tutCard">
+      <div class="who"><span class="bot mini" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="9" width="20" height="16" rx="6" class="bot-head"/><circle cx="12.5" cy="17" r="2.2" class="bot-eye"/><circle cx="19.5" cy="17" r="2.2" class="bot-eye"/><path d="M13 21.5h6" class="bot-mouth"/></svg></span>
+        <span class="label" id="tutPage"></span></div>
+      <h2 id="tutTitle"></h2>
+      <p id="tutText"></p>
+      <div class="bar">
+        <span class="steps" id="tutSteps"></span>
+        <button class="btn btn-ghost" id="tutSkip">Skip</button>
+        <button class="btn btn-ghost" id="tutBack">Back</button>
+        <button class="btn btn-primary" id="tutNext">Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Desktop only: preview on different phone sizes -->
+<div class="preview">
+  <label for="deviceSel">Preview</label>
+  <select class="select" id="deviceSel">
+    <option value="375x812">5.4" phone · 375 × 812</option>
+    <option value="390x844">6.1" phone · 390 × 844</option>
+    <option value="414x896" selected>6.5" phone · 414 × 896</option>
+    <option value="412x915">6.5" Android · 412 × 915</option>
+    <option value="430x932">6.7" phone · 430 × 932</option>
+    <option value="360x640">Older 16:9 phone · 360 × 640</option>
+  </select>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
