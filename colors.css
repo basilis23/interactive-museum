@@ -6,97 +6,117 @@
 
 :root {
   /* Page & frame */
-  --page:        #E9EEEC;
-  --frame:       #0B0F12;
-  --grad-top:    #5ED6B5;
-  --grad-mid:    #3BAA9C;
-  --grad-bot:    #1E3657;
+  --page:          #E9EEEC;
+  --frame:         #0B0F12;
+  --shadow-device: rgba(0, 0, 0, .25);
+  --grad-top:      #5ED6B5;
+  --grad-mid:      #3BAA9C;
+  --grad-bot:      #1E3657;
 
   /* Surfaces & text */
-  --surface:     #F3FBF8;
-  --card:        #FFFFFF;
-  --pill:        rgba(216, 245, 234, 0.88);
-  --text:        #10201E;
-  --text-muted:  #475B57;
-  --line:        #CFE3DC;
-  --chip:        #D8F5EA;
+  --surface:       #F3FBF8;
+  --card:          #FFFFFF;
+  --pill:          rgba(216, 245, 234, 0.88);
+  --text:          #10201E;
+  --text-muted:    #475B57;
+  --line:          #CFE3DC;
+  --chip:          #D8F5EA;
 
   /* Actions & Navigation */
-  --accent:      #F6D365;   /* yellow = selected / active navigation state */
-  --on-accent:   #10201E;
-  --primary:     #0E6B5E;   /* deep teal = primary CTAs & Open Now status */
-  --on-primary:  #FFFFFF;
-  --open-bg:     #D8F5EA;
-  --open-text:   #0A5248;
-  --info:        #1D4E89;   /* blue = guide bot, accessibility & room transitions */
-  --on-info:     #FFFFFF;
-  --info-bg:     #DCEBF7;
-  --tab:         #C9F1E3;
-  --on-tab:      #10201E;
+  --accent:             #F6D365;   /* yellow = selected / active navigation state */
+  --on-accent:          #10201E;
+  --primary:            #0E6B5E;   /* deep teal = primary CTAs & Open Now status */
+  --on-primary:         #FFFFFF;
+  --open-bg:            #D8F5EA;
+  --open-text:          #0A5248;
+  --info:               #1D4E89;   /* blue = guide bot, accessibility & room transitions */
+  --on-info:            #FFFFFF;
+  --info-bg:            #DCEBF7;
+  --tab:                #C9F1E3;
+  --on-tab:             #10201E;
+  --fbadge-bg:          var(--surface);
+  --fbadge-text:        var(--text);
+  --fbadge-active-bg:   var(--surface);
+  --fbadge-active-text: var(--text);
 
   /* Floor plan */
-  --plan-bg:     #FBF7EE;
-  --plan-wall:   #6E5E40;
-  --room-on:     #F1E3C8;
-  --room-off:    #E4E8E6;
-  --atrium:      #D3ECDC;
-  --atrium-col:  #9DBDA9;
-  --lobby:       #F4EFE3;
-  --route:       #1E3657;
-  --stop-bg:     #1E3657;
-  --stop-text:   #FFFFFF;
-  --marker-ink:  #10201E;
-  --bot-face:    #FFFFFF;
+  --plan-bg:       #FBF7EE;
+  --plan-wall:     #6E5E40;
+  --room-on:       #F1E3C8;
+  --room-off:      #E4E8E6;
+  --atrium:        #D3ECDC;
+  --atrium-col:    #9DBDA9;
+  --lobby:         #F4EFE3;
+  --route:         #1E3657;
+  --stop-bg:       #1E3657;
+  --stop-text:     #FFFFFF;
+  --marker-ink:    #10201E;
+  --bot-face:      #FFFFFF;
+  --bot-ink:       #10201E;
 
   /* Overlays */
-  --scrim:       rgba(8, 16, 20, 0.62);
-  --toast-bg:    #10201E;
-  --toast-text:  #FFFFFF;
-  --viewer-bg:   #0E1A24;
+  --scrim:         rgba(8, 16, 20, 0.62);
+  --toast-bg:      #10201E;
+  --toast-text:    #FFFFFF;
+  --viewer-bg:     #0E1A24;
+  --viewer-text:   #CFE3DC;
+  --spinner-track: #3C5568;
+  --shadow-cta:    rgba(0, 0, 0, .35);
+  --shadow-card:   rgba(0, 0, 0, .3);
 }
 
 [data-theme="dark"] {
-  --page:        #0B1218;
-  --frame:       #000000;
-  --grad-top:    #145049;
-  --grad-mid:    #11303D;
-  --grad-bot:    #0A1622;
+  --page:          #0B1218;
+  --frame:         #000000;
+  --shadow-device: rgba(0, 0, 0, .25);
+  --grad-top:      #145049;
+  --grad-mid:      #11303D;
+  --grad-bot:      #0A1622;
 
-  --surface:     #13202A;
-  --card:        #1B2B36;
-  --pill:        rgba(27, 43, 54, 0.92);
-  --text:        #E8F2EE;
-  --text-muted:  #A9BDB7;
-  --line:        #2C4250;
-  --chip:        #22394A;
+  --surface:       #13202A;
+  --card:          #1B2B36;
+  --pill:          rgba(27, 43, 54, 0.92);
+  --text:          #E8F2EE;
+  --text-muted:    #A9BDB7;
+  --line:          #2C4250;
+  --chip:          #22394A;
 
-  --accent:      #F6D365;
-  --on-accent:   #10201E;
-  --primary:     #3CC4A8;
-  --on-primary:  #062019;
-  --open-bg:     #153D36;
-  --open-text:   #6CE6CD;
-  --info:        #5B9BF0;
-  --on-info:     #061426;
-  --info-bg:     #1D3550;
-  --tab:         #22394A;
-  --on-tab:      #E8F2EE;
+  --accent:             #F6D365;
+  --on-accent:          #10201E;
+  --primary:            #3CC4A8;
+  --on-primary:         #062019;
+  --open-bg:            #153D36;
+  --open-text:          #6CE6CD;
+  --info:               #5B9BF0;
+  --on-info:            #061426;
+  --info-bg:            #1D3550;
+  --tab:                #22394A;
+  --on-tab:             #E8F2EE;
+  --fbadge-bg:          var(--card);
+  --fbadge-text:        #FFFFFF;
+  --fbadge-active-bg:   #FFFFFF;
+  --fbadge-active-text: #10201E;
 
-  --plan-bg:     #1A2833;
-  --plan-wall:   #8A9BA6;
-  --room-on:     #3E3826;
-  --room-off:    #22303A;
-  --atrium:      #1F3A30;
-  --atrium-col:  #4F7A64;
-  --lobby:       #1E2E3A;
-  --route:       #E8F2EE;
-  --stop-bg:     #E8F2EE;
-  --stop-text:   #10201E;
-  --marker-ink:  #10201E;
-  --bot-face:    #FFFFFF;
+  --plan-bg:       #1A2833;
+  --plan-wall:     #8A9BA6;
+  --room-on:       #3E3826;
+  --room-off:      #22303A;
+  --atrium:        #1F3A30;
+  --atrium-col:    #4F7A64;
+  --lobby:         #1E2E3A;
+  --route:         #E8F2EE;
+  --stop-bg:       #E8F2EE;
+  --stop-text:     #10201E;
+  --marker-ink:    #10201E;
+  --bot-face:      #FFFFFF;
+  --bot-ink:       #10201E;
 
-  --scrim:       rgba(0, 0, 0, 0.7);
-  --toast-bg:    #E8F2EE;
-  --toast-text:  #10201E;
-  --viewer-bg:   #0E1A24;
+  --scrim:         rgba(0, 0, 0, 0.7);
+  --toast-bg:      #E8F2EE;
+  --toast-text:    #10201E;
+  --viewer-bg:     #0E1A24;
+  --viewer-text:   #CFE3DC;
+  --spinner-track: #3C5568;
+  --shadow-cta:    rgba(0, 0, 0, .35);
+  --shadow-card:   rgba(0, 0, 0, .3);
 }
